@@ -60,6 +60,7 @@ i18n-ci: ## Check if i18n is not synced
 
 .PHONY: test
 test: ## Run tests
+	node --test tests/volto-redirects.cjs
 	CI=true yarn test
 
 .PHONY: storybook
