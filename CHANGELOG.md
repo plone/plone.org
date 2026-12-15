@@ -1,3 +1,7 @@
+## 1.3.4 (unreleased)
+
+- Nothing changed yet.
+
 ## 1.3.3 (2026-12-15)
 
 - Pin SuperAgent to 10.3.0 to prevent Volto from crashing on HTTP redirects under Node 24. [fredvd]
