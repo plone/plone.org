@@ -3,9 +3,6 @@ name: Code analysis
 on:
   push:
 
-env:
-  node-version: 16.x
-
 jobs:
 
   eslint:
@@ -15,14 +12,16 @@ jobs:
         working-directory: ./frontend
     steps:
       - name: Checkout codebase
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
-      - name: Use Node.js ${{ env.node-version }}
-        uses: actions/setup-node@v6
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
         with:
-          node-version: ${{ env.node-version }}
+          node-version-file: .nvmrc
           cache: 'yarn'
           cache-dependency-path: 'frontend/yarn.lock'
+
+      - run: corepack enable
 
       - name: Install packages
         run: make install
@@ -37,7 +36,11 @@ jobs:
         working-directory: ./frontend
     steps:
       - name: Checkout codebase
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
 
       - name: Run Prettier
         run: npx prettier@2.0.5 --single-quote --check 'src/**/*.{js,jsx,ts,tsx,css,scss}' --config=package.json
@@ -52,14 +55,16 @@ jobs:
 
     steps:
       - name: Checkout codebase
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
-      - name: Use Node.js ${{ env.node-version }}
-        uses: actions/setup-node@v6
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
         with:
-          node-version: ${{ env.node-version }}
+          node-version-file: .nvmrc
           cache: 'yarn'
           cache-dependency-path: 'frontend/yarn.lock'
+
+      - run: corepack enable
 
       - name: Install packages
         run: make install
@@ -71,10 +76,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout codebase
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Run check
-        uses: plone/code-analysis-action@v2
+        uses: plone/code-analysis-action@v2.1
         with:
           base_dir: 'backend'
           check: 'black'
@@ -83,10 +88,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout codebase
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Run check
-        uses: plone/code-analysis-action@v2
+        uses: plone/code-analysis-action@v2.1
         with:
           base_dir: 'backend'
           check: 'flake8'
@@ -95,10 +100,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout codebase
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Run check
-        uses: plone/code-analysis-action@v2
+        uses: plone/code-analysis-action@v2.1
         with:
           base_dir: 'backend'
           check: 'isort'
@@ -107,10 +112,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout codebase
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Run check
-        uses: plone/code-analysis-action@v2
+        uses: plone/code-analysis-action@v2.1
         with:
           base_dir: 'backend'
           check: 'zpretty'

@@ -1,5 +1,9 @@
 ## 1.0.22 (unreleased)
 
+- Update Plone to 6.0.16 and use `backend/version.txt` for local builds, CI and Docker images. [fredvd]
+- Switch the frontend to Node 24 and add `.nvmrc` for local development. [fredvd]
+- Update GitHub Actions for checkout, Node.js, Plone setup, code analysis and Docker Buildx. [fredvd]
+- Update docker-stack-deploy to v1.6.0 for improved handling of multiline secrets. [fredvd]
 - Update docker-stack-deploy to v1.4.0 to solve ghcr.io login issues. [fredvd]
 - Add slate tables css. [acsr,fredvd]
 - Fix collection of dot-directories like .well-known in frontend for funding-manifest-urls (Fixes #222) [fredvd]

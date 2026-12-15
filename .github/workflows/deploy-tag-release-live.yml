@@ -19,7 +19,7 @@ jobs:
       TAG: ${{ steps.vars.outputs.TAG }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Set Env Vars
         id: vars
@@ -32,7 +32,7 @@ jobs:
       - meta
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
       - name: Docker meta
         id: meta
         uses: docker/metadata-action@v6
@@ -46,7 +46,7 @@ jobs:
             type=pep440,pattern={{version}}
             type=sha
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@v4
       - name: Login to GitHub Container Registry
         uses: docker/login-action@v4
         with:
@@ -69,7 +69,7 @@ jobs:
       - meta
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
       - name: Docker meta
         id: meta
         uses: docker/metadata-action@v6
@@ -84,7 +84,7 @@ jobs:
             type=sha
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@v4
 
       - name: Login to GitHub Container Registry
         uses: docker/login-action@v4
@@ -93,12 +93,17 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Read Plone version
+        id: plone
+        run: echo "version=$(make -s --no-print-directory -C backend plone-version)" >> "$GITHUB_OUTPUT"
+
       - name: Build and push
         uses: docker/build-push-action@v7
         with:
           platforms: linux/amd64
           context: backend
           file: backend/Dockerfile
+          build-args: PLONE_VERSION=${{ steps.plone.outputs.version }}
           push: ${{ github.event_name != 'pull_request' }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
@@ -114,10 +119,10 @@ jobs:
       url: https://plone.org
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Deploy to cluster
-        uses: kitconcept/docker-stack-deploy@v1.4.0
+        uses: kitconcept/docker-stack-deploy@v1.6.0
         with:
           registry: "ghcr.io"
           username: ${{ github.actor }}

@@ -17,7 +17,7 @@ RESET=`tput sgr0`
 YELLOW=`tput setaf 3`
 
 # Versions
-PLONE_VERSION=$$(cat version.txt)
+PLONE_VERSION := $(shell cat version.txt)
 
 BACKEND_FOLDER=$(shell dirname $(realpath $(firstword $(MAKEFILE_LIST))))
 
@@ -92,7 +92,7 @@ bin/pip:
 	bin/pip install -U -r requirements-bootstrap.txt
 
 .PHONY: config
-config: bin/pip  ## Create instance configuration
+config: bin/pip constraints  ## Create instance configuration
 	@echo "$(GREEN)==> Create instance configuration$(RESET)"
 	bin/cookiecutter -f --no-input --config-file instance.yaml --checkout 2.1.0 gh:plone/cookiecutter-zope-instance
 	if [[ -s instance-local.yaml ]]; then \
@@ -115,10 +115,16 @@ i18n: bin/i18ndude ## Update locales
 # TODO `make build`
 # build:
 
+.PHONY: plone-version constraints
+plone-version:
+	@echo "$(PLONE_VERSION)"
+
+constraints:
+	echo "-c https://dist.plone.org/release/$(PLONE_VERSION)/constraints.txt" > constraints-kgs.txt
+
 .PHONY: build-dev install
 build-dev: config ## pip install Plone packages
 	@echo "$(GREEN)==> Setup Build$(RESET)"
-	echo "-c https://dist.plone.org/release/${PLONE_VERSION}/constraints.txt" > constraints-kgs.txt
 	@bin/mxdev -c mx.ini
 	bin/pip install -r requirements-mxdev.txt
 # Forward compatibility

@@ -138,7 +138,7 @@ stop-stack:  ## Stop local stack
 .PHONY: build-acceptance-servers
 build-acceptance-servers: ## Build Acceptance Servers
 	@echo "Build acceptance backend"
-	@docker build backend -t plone/plone.org-backend:acceptance -f backend/Dockerfile.acceptance
+	@docker build backend -t plone/plone.org-backend:acceptance -f backend/Dockerfile.acceptance --build-arg PLONE_VERSION=$(PLONE_VERSION)
 	@echo "Build acceptance frontend"
 	@docker build frontend -t plone/plone.org-frontend:acceptance -f frontend/Dockerfile
 
