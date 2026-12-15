@@ -1,4 +1,4 @@
-ARG PLONE_VERSION=6.0.15
+ARG PLONE_VERSION
 FROM plone/plone-backend:${PLONE_VERSION}
 ARG PLONE_VERSION
 
@@ -11,11 +11,9 @@ LABEL maintainer="Plone Foundation <marketing@plone.org>" \
 COPY . .
 
 # Install local requirements and fix permissions
-RUN  
-
 RUN --mount=type=cache,id=ploneorg-pip,target=/root/.cache/pip \
     echo "-c https://dist.plone.org/release/${PLONE_VERSION}/constraints.txt" > constraints-kgs.txt \
-    mkdir /data/relstorage-cache /data/blob-cache \
+    && mkdir -p /data/relstorage-cache /data/blob-cache \
     && ./bin/pip install mxdev \
     && mv requirements-docker.txt requirements.txt \
     && ./bin/mxdev -c mx.ini \

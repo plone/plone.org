@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout codebase
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Run check
         uses: plone/code-analysis-action@v2
@@ -26,7 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout codebase
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Run check
         uses: plone/code-analysis-action@v2
@@ -39,7 +39,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout codebase
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Run check
         uses: plone/code-analysis-action@v2
@@ -52,7 +52,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout codebase
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Run check
         uses: plone/code-analysis-action@v2
@@ -68,24 +68,27 @@ jobs:
       matrix:
         python:
           - 3.11
-        plone:
-          - "6.0.15"
 
     defaults:
       run:
         working-directory: ./backend
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
-      - name: Setup Plone ${{ matrix.plone }} with Python ${{ matrix.python }}
-        uses: plone/setup-plone@v2.0.0
+      - name: Read Plone version
+        id: plone
+        run: echo "version=$(make -s --no-print-directory plone-version)" >> "$GITHUB_OUTPUT"
+
+      - name: Setup Plone ${{ steps.plone.outputs.version }} with Python ${{ matrix.python }}
+        uses: plone/setup-plone@v3.0.0
         with:
           python-version: ${{ matrix.python }}
-          plone-version: ${{ matrix.plone }}
+          plone-version: ${{ steps.plone.outputs.version }}
 
       - name: Install package
         run: |
+          make constraints
           pip install --pre mxdev
           mxdev -c mx.ini
           pip install -r requirements-mxdev.txt
@@ -102,7 +105,7 @@ jobs:
     steps:
 
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Docker meta
         id: meta
@@ -118,7 +121,7 @@ jobs:
             type=raw,value=latest,enable=${{ github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@v4
 
       - name: Login to DockerHub
         uses: docker/login-action@v4
@@ -127,12 +130,17 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Read Plone version
+        id: plone
+        run: echo "version=$(make -s --no-print-directory -C backend plone-version)" >> "$GITHUB_OUTPUT"
+
       - name: Build and push
         uses: docker/build-push-action@v7
         with:
           platforms: linux/amd64
           context: backend
           file: backend/Dockerfile
+          build-args: PLONE_VERSION=${{ steps.plone.outputs.version }}
           push: ${{ github.event_name != 'pull_request' }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
@@ -149,10 +157,10 @@ jobs:
       url: https://testing-stable.plone.org
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Deploy to testing-stable.plone.org
-        uses: kitconcept/docker-stack-deploy@v1.4.0
+        uses: kitconcept/docker-stack-deploy@v1.6.0
         with:
           registry: "ghcr.io"
           username: ${{ github.actor }}

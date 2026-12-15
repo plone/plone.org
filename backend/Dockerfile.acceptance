@@ -1,5 +1,6 @@
-ARG PLONE_VERSION=6.0.6
+ARG PLONE_VERSION
 FROM plone/plone-backend:${PLONE_VERSION}
+ARG PLONE_VERSION
 
 LABEL maintainer="Plone Foundation <marketing@plone.org>" \
       org.label-schema.name="plone.org-acceptance" \
@@ -16,7 +17,10 @@ RUN ./bin/pip install "plone.app.robotframework==2.0.0a6" "plone.app.testing[rob
 COPY . .
 
 # Install local requirements and fix permissions
-RUN ./bin/pip install -r requirements.txt \
+RUN echo "-c https://dist.plone.org/release/${PLONE_VERSION}/constraints.txt" > constraints-kgs.txt \
+    && ./bin/pip install mxdev \
+    && ./bin/mxdev -c mx.ini \
+    && ./bin/pip install -r requirements-mxdev.txt \
     && chown -R plone: /app
 
 CMD ["./bin/robot-server",  "plone.app.robotframework.testing.VOLTO_ROBOT_TESTING"]

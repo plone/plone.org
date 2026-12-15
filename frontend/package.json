@@ -147,7 +147,7 @@
     "not dead"
   ],
   "engines": {
-    "node": "^14 || ^16"
+    "node": "^24"
   },
   "dependencies": {
     "@eeacms/volto-accordion-block": "^6.0.0",

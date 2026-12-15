@@ -1,5 +1,5 @@
-FROM node:20-bookworm-slim as base
-FROM base as builder
+FROM node:24-bookworm-slim AS base
+FROM base AS builder
 
 RUN apt-get update \
     && buildDeps="python3 build-essential git ca-certificates" \

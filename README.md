@@ -12,8 +12,8 @@ The main destination for Plone
 ### Development Setup
 
 - Python 3.11
-- Node 16
-- yarn
+- Node 24
+- Yarn 3.2.3 via Corepack
 - Docker
 - Postgres 14
 
@@ -29,8 +29,21 @@ createuser ploneorg
 ```shell
 git clone git@github.com:plone/plone.org.git
 cd plone.org
+nvm install
+corepack enable
 make install
 ```
+
+For an existing checkout, run `nvm use` from the repository root.
+
+### Update Plone
+
+Edit `backend/version.txt` and run `make -C backend constraints` to refresh
+`backend/constraints-kgs.txt`. Commit both files together. The backend
+configuration and development build also regenerate the constraints.
+
+Use `make -C backend build-image` to build the backend image. The Makefile
+and GitHub Actions supply the required `PLONE_VERSION` build argument.
 
 ### Start
 
