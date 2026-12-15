@@ -1,12 +1,18 @@
-## 1.0.22 (unreleased)
+## 1.3.3 (2026-12-15)
 
 - Pin SuperAgent to 10.3.0 to prevent Volto from crashing on HTTP redirects under Node 24. [fredvd]
 - Update Plone to 6.0.16 and use `backend/version.txt` for local builds, CI and Docker images. [fredvd]
 - Switch the frontend to Node 24 and add `.nvmrc` for local development. [fredvd]
 - Update GitHub Actions for checkout, Node.js, Plone setup and Docker Buildx. [fredvd]
 - Update docker-stack-deploy to v1.6.0 for improved handling of multiline secrets. [fredvd]
+
+## 1.2.1 (2026-02-20)
+
 - Update docker-stack-deploy to v1.4.0 to solve ghcr.io login issues. [fredvd]
 - Add slate tables css. [acsr,fredvd]
+
+## 1.0.22 (2026-01-23)
+
 - Fix collection of dot-directories like .well-known in frontend for funding-manifest-urls (Fixes #222) [fredvd]
 - Add new sponsorship level
 
