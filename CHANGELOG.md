@@ -1,5 +1,6 @@
 ## 1.0.22 (unreleased)
 
+- Pin SuperAgent to 10.3.0 to prevent Volto from crashing on HTTP redirects under Node 24. [fredvd]
 - Update Plone to 6.0.16 and use `backend/version.txt` for local builds, CI and Docker images. [fredvd]
 - Switch the frontend to Node 24 and add `.nvmrc` for local development. [fredvd]
 - Update GitHub Actions for checkout, Node.js, Plone setup and Docker Buildx. [fredvd]
