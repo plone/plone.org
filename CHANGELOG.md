@@ -1,12 +1,38 @@
-## 1.0.22 (unreleased)
+## 1.3.3 (2026-12-15)
 
 - Pin SuperAgent to 10.3.0 to prevent Volto from crashing on HTTP redirects under Node 24. [fredvd]
-- Update Plone to 6.0.16 and use `backend/version.txt` for local builds, CI and Docker images. [fredvd]
+- Update Plone to 6.0.17 and use `backend/version.txt` for local builds, CI and Docker images. [fredvd]
 - Switch the frontend to Node 24 and add `.nvmrc` for local development. [fredvd]
+- Align `frontend/version.txt` with the installed Volto version, 16.34.1. [fredvd]
 - Update GitHub Actions for checkout, Node.js, Plone setup and Docker Buildx. [fredvd]
 - Update docker-stack-deploy to v1.6.0 for improved handling of multiline secrets. [fredvd]
+
+## 1.3.2 (2026-09-24)
+
+- Redeploy the same commit as `v1.3.1` using the unprefixed tag `1.3.2` after the first deployment failed.
+
+## 1.3.1 (2026-09-24)
+
+- Use the `1.x` branch of `collective.casestudy` for backend builds. [erral]
+
+## 1.3.0 (2026-09-21)
+
+- Show Community Platinum Contributors in the footer alongside Platinum Sponsors. [erral]
+- Prevent the footer from repeatedly querying the backend for sponsors. [erral]
+- Move the testing site to `testing-stable.plone.org` and update Docker Swarm services, networking and deployment workflows. [fredvd]
+
+## 1.2.2 (2026-03-16)
+
+- Reduce Platinum Sponsor logo sizes, adjust footer spacing and add a “Put your logo here” link to the sponsorship page. [erral]
+- Improve heading spacing and line height on the Why Plone FAQ page. [acsr]
+
+## 1.2.1 (2026-02-20)
+
 - Update docker-stack-deploy to v1.4.0 to solve ghcr.io login issues. [fredvd]
 - Add slate tables css. [acsr,fredvd]
+
+## 1.0.22 (2026-01-23)
+
 - Fix collection of dot-directories like .well-known in frontend for funding-manifest-urls (Fixes #222) [fredvd]
 - Add new sponsorship level
 
